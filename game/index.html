@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference · three painted scenes</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-live="polite">
+      <div class="hud-box big"><label>Remaining</label><strong id="remaining">7</strong></div>
+      <div class="hud-box"><label>Found</label><strong id="found">0 / 7</strong></div>
+      <div class="hud-box"><label>Time</label><strong id="timer">0:00</strong></div>
+      <div class="hud-box"><label>Score</label><strong id="score">0</strong></div>
+      <div class="hud-box"><label>Misses</label><strong id="misses">0</strong></div>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Choose a scene"></nav>
+
+  <section id="stage">
+    <figure class="panel">
+      <figcaption><span class="dot a"></span> Original</figcaption>
+      <div class="canvas-wrap"><canvas id="leftCanvas" width="640" height="480"></canvas></div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel">
+      <figcaption><span class="dot b"></span> Twin — click a difference</figcaption>
+      <div class="canvas-wrap"><canvas id="rightCanvas" width="640" height="480"></canvas></div>
+    </figure>
+    <div id="toast" hidden></div>
+    <div id="winCard" hidden>
+      <h2 id="winTitle">Scene complete!</h2>
+      <p id="winText"></p>
+      <div class="win-actions">
+        <button id="againBtn" type="button">Play again</button>
+        <button id="nextBtn" type="button">Next scene →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <button id="hintBtn" type="button">💡 Hint <kbd>H</kbd> <span id="hintsLeft"></span></button>
+    <button id="restartBtn" type="button">↻ Restart <kbd>R</kbd></button>
+    <label class="toggle"><input type="checkbox" id="soundToggle" checked> Sound</label>
+    <p class="how">Click either picture where they differ. A wrong click costs 25 points and 5 seconds. Keys <kbd>1</kbd>–<kbd>3</kbd> switch scenes.</p>
+    <div id="progress" aria-hidden="true"></div>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
